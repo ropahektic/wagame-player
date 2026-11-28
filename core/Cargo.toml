@@ -1,0 +1,36 @@
+[package]
+name = "wacore"
+version = "0.1.0"
+edition = "2021"
+description = "Worms Armageddon 3.8.1 running its own code (transliterated from WA.exe) in WebAssembly"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# zlib inflate for image maps' PNG (mapimg.rs)
+miniz_oxide = "0.8"
+
+[dev-dependencies]
+# the golden recordings are gzip (tests/lockstep.rs)
+flate2 = "1"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+
+# native runs and tests: optimised, no LTO, parallel and incremental (the generated code is large)
+[profile.fast]
+inherits = "release"
+lto = false
+codegen-units = 256
+incremental = true
+
+# the browser build (build.sh): optimised, few codegen units
+[profile.web]
+inherits = "release"
+lto = false
+codegen-units = 16
+incremental = false

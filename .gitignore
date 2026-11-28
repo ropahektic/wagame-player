@@ -1,0 +1,14 @@
+target/
+**/target/
+core/target_hf/
+core/target_hfd/
+# built by build.sh
+web/wacore.wasm
+# generator run output
+tools/x2rs/gen_err.txt
+tools/x2rs/build_err.txt
+tools/x2rs/gaploop.log
+tools/x2rs/__pycache__/
+# golden recordings and traces (kept outside the repo)
+*.wagold
+*.watrace

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WA Play</title>
+<style>
+  :root { --bg: #101318; --panel: #1a1f27; --text: #e6e9ee; --dim: #8a93a3; --accent: #e8b04a; --bad: #e86a5a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.4 system-ui, sans-serif; display: flex; flex-direction: column; height: 100vh; }
+  header { display: flex; gap: 8px; align-items: center; padding: 8px 12px; background: var(--panel); flex-wrap: wrap; }
+  header h1 { font-size: 15px; margin: 0 12px 0 0; color: var(--accent); }
+  button, select { background: #2a313c; color: var(--text); border: 1px solid #3a4352; border-radius: 6px; padding: 5px 10px; font: inherit; cursor: pointer; }
+  button:disabled { opacity: .45; cursor: default; }
+  button.primary { background: var(--accent); color: #1a1406; border-color: var(--accent); font-weight: 600; }
+  main { flex: 1; display: flex; min-height: 0; }
+  aside { width: 300px; background: var(--panel); overflow: auto; border-right: 1px solid #262c36; }
+  aside .item { padding: 6px 12px; cursor: pointer; border-bottom: 1px solid #222832; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  aside .item:hover { background: #232a35; }
+  aside .item.on { background: #33302a; color: var(--accent); }
+  aside .hint { padding: 12px; color: var(--dim); }
+  #stage { flex: 1; display: flex; align-items: center; justify-content: center; min-width: 0; position: relative; background: #000; }
+  canvas { max-width: 100%; max-height: 100%; }
+  [hidden] { display: none !important; }
+  #drop { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--dim); pointer-events: none; }
+  footer { padding: 6px 12px; background: var(--panel); color: var(--dim); display: flex; gap: 16px; white-space: pre-wrap; }
+  footer .err { color: var(--bad); }
+  #pos { margin-left: auto; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<header>
+  <h1>WA Play</h1>
+  <button id="pick" class="primary">WA folder</button>
+  <button id="again" hidden>Reconnect folder</button>
+  <button id="open">Open replay</button><input id="file" type="file" accept=".wagame" hidden>
+  <select id="mode" title="Play: a game with the replay's map, teams and scheme">
+    <option value="watch">Watch</option><option value="live">Play</option>
+  </select>
+  <span style="width:12px"></span>
+  <button id="play" disabled>Play</button>
+  <button id="step" disabled>+1</button>
+  <button id="step50" disabled>+1 s</button>
+  <select id="speed">
+    <option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option>
+    <option value="2">2×</option><option value="4">4×</option><option value="8">8×</option>
+  </select>
+</header>
+<main>
+  <aside id="list"><div class="hint">Pick your WA folder.</div></aside>
+  <div id="stage">
+    <canvas id="cv" width="1920" height="1080"></canvas>
+    <div id="drop">Pick your WA folder, then a replay.</div>
+  </div>
+</main>
+<footer><span id="status"></span><span id="perf"></span><span id="pos"></span></footer>
+<script src="app.js"></script>
+</body>
+</html>
